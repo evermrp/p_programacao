@@ -11,6 +11,7 @@ class Orgao(SQLModel, table=True):
 class Setor(SQLModel, table=True):
     id: int| None = Field(default=None, primary_key=True)
     setor_nome: str = Field(..., title="Nome do setor")
+    descricao_setor: str = Field(..., title="Descrição do setor")
     orgao_id: int = Field(foreign_key="orgao.id", title="Orgão")
 
 class Atividade(SQLModel, table=True):
