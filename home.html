@@ -32,7 +32,7 @@
         </section>
         <section>
             <h2>Registrar Setores relacionados aos órgãos:</h2>
-            <form id="setor">
+            <form action="/setores" method="post">
                     <label for="setor">Setor</label>
                     <input type="text" id="setor_nome" name="setor" required><br>
                     <label for="descricao">Descrição do Setor:</label>
@@ -40,7 +40,35 @@
                     <button type="submit">Salvar</button>
             </form>
         </section>
-
+        <section>
+            <h2>Registrar Atividades:</h2>
+            <form action="/atividades" method="post">
+                <select name="setor" id="setor">
+                    <option value="">Selecione Setor</option>
+                        {% for setor in setores %}
+                        <option value="{{ setor.setor_id }}">{{ setor.setor_nome }}</option>
+                        {% endfor %}
+                        </select>
+                    <br><label for="descricao">Descrição da Atividade:</label>
+                    <input type="text" id="descricao_atividade" name="descricao" required> <br>
+                   <button type="submit">Salvar</button>
+                </div>
+            </form>
+        </section>
+        <section>
+            <h2>Objetivos:</h2>
+            <form action="/objetivos" method="post">
+                    <select id="atividade" name="atividade_id" required>
+                        <option value="">Selecione uma atividade</option>
+                        {% for atividade in atividades %}
+                        <option value="{{ atividade.id }}">{{ atividade.descricao_atividade }} </option>
+                        {% endfor %}
+                    </select><br>
+                    <label for="objetivo-1">Relato do objetivo:</label>
+                    <input type="text" id="objetivo-1" name="objetivo" required><br>
+                    <button type="submit">Salvar</button>
+            </form>
+        </section>
     </main>
 </body>
 </html>
