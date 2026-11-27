@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
     <title>Sistema para Consultoria Integrada em Gestão Pública</title>
 </head>
 <body>
@@ -10,34 +11,40 @@
     <main>
         <section>
             <h2>Cadastrar Órgão:</h2>
-            <form id="orgao">
+            <form action="/orgaos" method="post">
             
-                <label for="nome">Nome do Órgão</label>
-                <input type="text" id="nome" name="nome"  required>
-                <br>
-                <label for="cnpj">CNPJ</label>
-                <input type="text" id="cnpj" name="cnpj"  required>
-                <br>
-                <label for="telefone">Telefone</label>
-                <input type="int" id="telefone" name="telefone" required>
-                <br>
-                <label for="email">E-mail institucional</label>
-                <input type="email" id="email" name="email" required>
-                <br>
-                <label for="endereco">Endereço</label>
-                <input type="text" id="endereco" name="endereco" required>
-                <br>
+                <div><label for="nome">Nome do Órgão</label>
+                <input type="text" id="nome" name="nome"  required></div>
+                
+                <div><label for="cnpj">CNPJ</label>
+                <input type="text" id="cnpj" name="cnpj"  required></div>
+                
+                <div><label for="telefone">Telefone</label>
+                <input type="int" id="telefone" name="telefone" required></div>
+                
+                <div><label for="email">E-mail institucional</label>
+                <input type="email" id="email" name="email" required></div>
+                
+                <div><label for="endereco">Endereço</label>
+                <input type="text" id="endereco" name="endereco" required></div>
+                
                 <button type="submit">Salvar</button>
             </form>
         </section>
         <section>
             <h2>Registrar Setores relacionados aos órgãos:</h2>
             <form action="/setores" method="post">
-                    <label for="setor">Setor</label>
-                    <input type="text" id="setor_nome" name="setor" required><br>
-                    <label for="descricao">Descrição do Setor:</label>
-                    <input type="text" id="descricao_setor" name="descricao" required> <br>
-                    <button type="submit">Salvar</button>
+                <select name="orgao" id="orgao">
+                    <option value="">selecione um orgao</option>
+                    {% for orgao in orgaos %}
+                    <option value="{{ orgao.id}}">{{ orgao.nome}}</option
+                    {% endfor}>
+                </select>
+                    <div><label for="setor">Setor</label>
+                    <input type="text" id="setor_nome" name="setor" required></div>
+                    <div><label for="descricao">Descrição do Setor:</label>
+                    <input type="text" id="descricao_setor" name="descricao" required></div>
+                    <button type="submit" id="butt">Salvar</button>
             </form>
         </section>
         <section>
@@ -49,9 +56,9 @@
                         <option value="{{ setor.setor_id }}">{{ setor.setor_nome }}</option>
                         {% endfor %}
                         </select>
-                    <br><label for="descricao">Descrição da Atividade:</label>
-                    <input type="text" id="descricao_atividade" name="descricao" required> <br>
-                   <button type="submit">Salvar</button>
+                    <div><label for="descricao">Descrição da Atividade:</label>
+                    <input type="text" id="descricao_atividade" name="descricao" required></div> 
+                   <button type="submit" id="butt">Salvar</button>
                 </div>
             </form>
         </section>
@@ -63,10 +70,10 @@
                         {% for atividade in atividades %}
                         <option value="{{ atividade.id }}">{{ atividade.descricao_atividade }} </option>
                         {% endfor %}
-                    </select><br>
-                    <label for="objetivo-1">Relato do objetivo:</label>
-                    <input type="text" id="objetivo-1" name="objetivo" required><br>
-                    <button type="submit">Salvar</button>
+                    </select>
+                    <div><label for="objetivo-1">Relato do objetivo:</label>
+                    <input type="text" id="objetivo-1" name="objetivo" required></div>
+                    <button type="submit" id="butt">Salvar</button>
             </form>
         </section>
     </main>
