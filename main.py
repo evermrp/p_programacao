@@ -1,16 +1,20 @@
-from fastapi import FastAPI, Request, Query, Form from fastapi.responses import HTMLResponse, RedirectResponse
-from fastapi.staticfiles import staticFiles
-from fastapi.templating import Jinja2Templates
-from models import clinica
-from database import criarBancoTabelas, SessionDep
+
 from contextlib import asynccontextmanager
 from typing import Annotated
-from sqlmodel import Session, select
+
+from fastapi import FastAPI, Form, Request
+from fastapi.responses import HTMLResponse, RedirectResponse
+from fastapi.templating import Jinja2Templates
+from sqlmodel import select
+
+from database import SessionDep, criarBancoTabelas
+from models import Atividade, Indicador, Objetivo, Orgao, Responsavel, Setor
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    criar_tabelas()
+    """Executa ao ligar o servidor: cria as tabelas do banco, se necessário."""
+    criarBancoTabelas()
     yield
 
 
@@ -18,60 +22,96 @@ app = FastAPI(lifespan=lifespan)
 templates = Jinja2Templates(directory="templates")
 
 
+def voltar_para_home():
+    """303 See Other: faz o navegador buscar "/" com GET após o POST."""
+    return RedirectResponse(url="/", status_code=303)
+
+
+
 @app.get("/", response_class=HTMLResponse)
-async def home(request: Request, Session: Annotated[Session, SessionDep], inicio:0, limite: Annotated[int,Query(le=100)] = 100), limite: int = Query(10, ge=1)):
-    orgaos = session.exec(select(Orgao)).all()
-    return templates.TemplateResponse("index.html", {"request": request, "orgaos": orgaos})
+def home(request: Request, sessao: SessionDep):
+    """Busca todas as listas e as envia ao template (selects e tabelas)."""
+    contexto = {
+        "orgaos": sessao.exec(select(Orgao)).all(),
+        "setores": sessao.exec(select(Setor)).all(),
+        "atividades": sessao.exec(select(Atividade)).all(),
+        "objetivos": sessao.exec(select(Objetivo)).all(),
+        "responsaveis": sessao.exec(select(Responsavel)).all(),
+        "indicadores": sessao.exec(select(Indicador)).all(),
+    }
+    return templates.TemplateResponse(request, "home.html", contexto)
+
+@app.post("/orgaos")
+def criar_orgao(
+    sessao: SessionDep,
+    nome: Annotated[str, Form()],
+    cnpj: Annotated[str, Form()],
+    telefone: Annotated[str, Form()],
+    email: Annotated[str, Form()],
+    endereco: Annotated[str, Form()],
+):
+    sessao.add(Orgao(nome=nome, cnpj=cnpj, telefone=telefone, email=email, endereco=endereco))
+    sessao.commit()
+@app.post("/setores")
+def criar_setor(
+    return voltar_para_home()
+    sessao: SessionDep,
+    orgao_id: Annotated[int, Form()],
+    setor_nome: Annotated[str, Form()],
+    descricao_setor: Annotated[str, Form()],
+):
+    sessao.add(Setor(orgao_id=orgao_id, setor_nome=setor_nome, descricao_setor=descricao_setor))
+    sessao.commit()
+    return voltar_para_home()
 
 
-@app.post("/orgaos", response_model=Orgao)
-def criar_orgao(orgao: Orgao, session: Session = Depends(get_session)):
-    session.add(orgao)
-    session.commit()
-    session.refresh(orgao)
-    return orgao
+
+@app.post("/responsaveis")
+def criar_responsavel(
+    sessao: SessionDep,
+    setor_id: Annotated[int, Form()],
+    nome: Annotated[str, Form()],
+    cargo: Annotated[str, Form()],
+    email: Annotated[str, Form()],
+):
+    sessao.add(Responsavel(setor_id=setor_id, nome=nome, cargo=cargo, email=email))
+    sessao.commit()
+    return voltar_para_home()
 
 
-@app.get("/orgaos", response_model=list[Orgao])
-def listar_orgaos(session: Session = Depends(get_session)):
-    return session.exec(select(Orgao)).all()
+
+@app.post("/atividades")
+def criar_atividade(
+    sessao: SessionDep,
+    setor_id: Annotated[int, Form()],
+    descricao_atividade: Annotated[str, Form()],
+):
+    sessao.add(Atividade(setor_id=setor_id, descricao_atividade=descricao_atividade))
+    sessao.commit()
+    return voltar_para_home()
 
 
 
-@app.post("/setores", response_model=Setor)
-def criar_setor(setor: Setor, session: Session = Depends(get_session)):
-    session.add(setor)
-    session.commit()
-    session.refresh(setor)
-    return setor
+@app.post("/objetivos")
+def criar_objetivo(
+    sessao: SessionDep,
+    atividade_id: Annotated[int, Form()],
+    objetivo: Annotated[str, Form()],
+):
+    sessao.add(Objetivo(atividade_id=atividade_id, objetivo=objetivo))
+    sessao.commit()
+    return voltar_para_home()
 
 
-@app.get("/setores", response_model=list[Setor])
-def listar_setores(session: Session = Depends(get_session)):
-    return session.exec(select(Setor)).all()
 
-
-@app.post("/atividades", response_model=Atividade)
-def criar_atividade(atividade: Atividade, session: Session = Depends(get_session)):
-    session.add(atividade)
-    session.commit()
-    session.refresh(atividade)
-    return atividade
-
-
-@app.get("/atividades", response_model=list[Atividade])
-def listar_atividades(session: Session = Depends(get_session)):
-    return session.exec(select(Atividade)).all()
-
-
-@app.post("/objetivos", response_model=Objetivo)
-def criar_objetivo(objetivo: Objetivo, session: Session = Depends(get_session)):
-    session.add(objetivo)
-    session.commit()
-    session.refresh(objetivo)
-    return objetivo
-
-
-@app.get("/objetivos", response_model=list[Objetivo])
-def listar_objetivos(session: Session = Depends(get_session)):
-    return session.exec(select(Objetivo)).all()
+@app.post("/indicadores")
+def criar_indicador(
+    sessao: SessionDep,
+    objetivo_id: Annotated[int, Form()],
+    nome: Annotated[str, Form()],
+    meta: Annotated[str, Form()],
+    unidade: Annotated[str, Form()],
+):
+    sessao.add(Indicador(objetivo_id=objetivo_id, nome=nome, meta=meta, unidade=unidade))
+    sessao.commit()
+    return voltar_para_home()
