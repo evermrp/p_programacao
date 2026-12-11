@@ -3,24 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
     <title>Sistema para Consultoria Integrada em Gestão Pública</title>
-    <style>
-        body { font-family: Arial, sans-serif; margin: 0; background: #f4f6f8; color: #222; }
-        header { background: #1f4e79; color: #fff; padding: 18px 24px; font-size: 1.4rem; }
-        main { max-width: 960px; margin: 0 auto; padding: 16px; }
-        section { background: #fff; border-radius: 8px; padding: 16px 20px; margin-bottom: 20px;
-                  box-shadow: 0 1px 3px rgba(0,0,0,.12); }
-        h2 { margin-top: 0; color: #1f4e79; font-size: 1.15rem; }
-        label { display: block; margin-top: 8px; font-weight: bold; font-size: .9rem; }
-        input, select { width: 100%; padding: 8px; margin-top: 4px; box-sizing: border-box; }
-        button { margin-top: 12px; padding: 8px 18px; background: #1f4e79; color: #fff;
-                 border: 0; border-radius: 4px; cursor: pointer; }
-        table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: .9rem; }
-        th, td { border: 1px solid #ddd; padding: 6px 8px; text-align: left; }
-        th { background: #e8eef4; }
-        .vazio { color: #777; font-style: italic; margin-top: 12px; }
-    </style>
-</head>
+    
 <body>
     <header>Registros de Órgãos Públicos</header>
     <main>
@@ -154,76 +139,24 @@
 
         <!-- 6) INDICADORES (nova classe) -->
         <section>
-            <h2>6. Indicadores de desempenho dos objetivos</h2>
-            <form action="/indicadores" method="post">
-                <label for="i_obj">Objetivo</label>
-                <select id="i_obj" name="objetivo_id" required>
-                    <option value="">Selecione um objetivo</option>
-                    {% for ob in objetivos %}<option value="{{ ob.id }}">{{ ob.objetivo }}</option>{% endfor %}
-                </select>
-                <label for="i_nome">Nome do indicador</label>
-                <input type="text" id="i_nome" name="nome" required>
-                <label for="i_meta">Meta</label>
-                <input type="text" id="i_meta" name="meta" required>
-                <label for="i_un">Unidade de medida</label>
-                <input type="text" id="i_un" name="unidade" required>
-                <button type="submit">Salvar</button>
-            </form>
-            {% if indicadores %}
-            <table>
-                <tr><th>ID</th><th>Objetivo</th><th>Indicador</th><th>Meta</th><th>Unidade</th></tr>
-                {% for i in indicadores %}
-                <tr><td>{{ i.id }}</td><td>{{ i.objetivo.objetivo }}</td><td>{{ i.nome }}</td>
-                    <td>{{ i.meta }}</td><td>{{ i.unidade }}</td></tr>
-                {% endfor %}
-            </table>
-            {% else %}<p class="vazio">Nenhum indicador cadastrado.</p>{% endif %}
-        </section>
-
-    </main>
-</body>
-</html>
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sistema para Consultoria Integrada em Gestão Pública</title>
-    <style>
-        body { font-family: Arial, sans-serif; margin: 0; background: #f4f6f8; color: #222; }
-        header { background: #1f4e79; color: #fff; padding: 18px 24px; font-size: 1.4rem; }
-        main { max-width: 960px; margin: 0 auto; padding: 16px; }
-        section { background: #fff; border-radius: 8px; padding: 16px 20px; margin-bottom: 20px;
-                  box-shadow: 0 1px 3px rgba(0,0,0,.12); }
-        h2 { margin-top: 0; color: #1f4e79; font-size: 1.15rem; }
-        label { display: block; margin-top: 8px; font-weight: bold; font-size: .9rem; }
-        input, select { width: 100%; padding: 8px; margin-top: 4px; box-sizing: border-box; }
-        button { margin-top: 12px; padding: 8px 18px; background: #1f4e79; color: #fff;
-                 border: 0; border-radius: 4px; cursor: pointer; }
-        table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: .9rem; }
-        th, td { border: 1px solid #ddd; padding: 6px 8px; text-align: left; }
-        th { background: #e8eef4; }
-        .vazio { color: #777; font-style: italic; margin-top: 12px; }
-    </style>
-</head>
-<body>
-    <header>Registros de Órgãos Públicos</header>
-    <main>
-
-        <!-- 1) ÓRGÃOS -->
-        <section>
-            <h2>1. Cadastrar Órgão</h2>
-            <form action="/orgaos" method="post">
-                <label for="o_nome">Nome do Órgão</label>
-                <input type="text" id="o_nome" name="nome" required>
-                <label for="o_cnpj">CNPJ</label>
-                <input type="text" id="o_cnpj" name="cnpj" required>
-                <label for="o_telefone">Telefone</label>
-                <input type="tel" id="o_telefone" name="telefone" required>
-                <label for="o_email">E-mail institucional</label>
-                <input type="email" id="o_email" name="email" required>
-                <label for="o_endereco">Endereço</label>
-                <input type="text" id="o_endereco" name="endereco" required>
+            <h2>Cadastrar Órgão:</h2>
+            <form id="orgao">
+            
+                <label for="nome">Nome do Órgão</label>
+                <input type="text" id="nome" name="nome"  required>
+                <br>
+                <label for="cnpj">CNPJ</label>
+                <input type="text" id="cnpj" name="cnpj"  required>
+                <br>
+                <label for="telefone">Telefone</label>
+                <input type="int" id="telefone" name="telefone" required>
+                <br>
+                <label for="email">E-mail institucional</label>
+                <input type="email" id="email" name="email" required>
+                <br>
+                <label for="endereco">Endereço</label>
+                <input type="text" id="endereco" name="endereco" required>
+                <br>
                 <button type="submit">Salvar</button>
             </form>
             {% if orgaos %}
@@ -241,44 +174,11 @@
         <section>
             <h2>2. Registrar Setores relacionados aos órgãos</h2>
             <form action="/setores" method="post">
-                <label for="s_orgao">Órgão</label>
-                <select id="s_orgao" name="orgao_id" required>
-                    <option value="">Selecione o órgão</option>
-                    {% for o in orgaos %}<option value="{{ o.id }}">{{ o.nome }}</option>{% endfor %}
-                </select>
-                <label for="s_nome">Setor</label>
-                <input type="text" id="s_nome" name="setor_nome" required>
-                <label for="s_desc">Descrição do Setor</label>
-                <input type="text" id="s_desc" name="descricao_setor" required>
-                <button type="submit">Salvar</button>
-            </form>
-            {% if setores %}
-            <table>
-                <tr><th>ID</th><th>Órgão</th><th>Setor</th><th>Descrição</th></tr>
-                {% for s in setores %}
-                <tr><td>{{ s.id }}</td><td>{{ s.orgao.nome }}</td><td>{{ s.setor_nome }}</td>
-                    <td>{{ s.descricao_setor }}</td></tr>
-                {% endfor %}
-            </table>
-            {% else %}<p class="vazio">Nenhum setor cadastrado.</p>{% endif %}
-        </section>
-
-        <!-- 3) RESPONSÁVEIS (nova classe) -->
-        <section>
-            <h2>3. Registrar Responsáveis pelos setores</h2>
-            <form action="/responsaveis" method="post">
-                <label for="r_setor">Setor</label>
-                <select id="r_setor" name="setor_id" required>
-                    <option value="">Selecione o setor</option>
-                    {% for s in setores %}<option value="{{ s.id }}">{{ s.setor_nome }} ({{ s.orgao.nome }})</option>{% endfor %}
-                </select>
-                <label for="r_nome">Nome do responsável</label>
-                <input type="text" id="r_nome" name="nome" required>
-                <label for="r_cargo">Cargo</label>
-                <input type="text" id="r_cargo" name="cargo" required>
-                <label for="r_email">E-mail</label>
-                <input type="email" id="r_email" name="email" required>
-                <button type="submit">Salvar</button>
+                    <label for="setor">Setor</label>
+                    <input type="text" id="setor_nome" name="setor" required><br>
+                    <label for="descricao">Descrição do Setor:</label>
+                    <input type="text" id="descricao_setor" name="descricao" required> <br>
+                    <button type="submit">Salvar</button>
             </form>
             {% if responsaveis %}
             <table>
@@ -295,14 +195,16 @@
         <section>
             <h2>4. Registrar Atividades</h2>
             <form action="/atividades" method="post">
-                <label for="a_setor">Setor</label>
-                <select id="a_setor" name="setor_id" required>
-                    <option value="">Selecione o setor</option>
-                    {% for s in setores %}<option value="{{ s.id }}">{{ s.setor_nome }} ({{ s.orgao.nome }})</option>{% endfor %}
-                </select>
-                <label for="a_desc">Descrição da Atividade</label>
-                <input type="text" id="a_desc" name="descricao_atividade" required>
-                <button type="submit">Salvar</button>
+                <select name="setor" id="setor">
+                    <option value="">Selecione Setor</option>
+                        {% for setor in setores %}
+                        <option value="{{ setor.setor_id }}">{{ setor.setor_nome }}</option>
+                        {% endfor %}
+                        </select>
+                    <br><label for="descricao">Descrição da Atividade:</label>
+                    <input type="text" id="descricao_atividade" name="descricao" required> <br>
+                   <button type="submit">Salvar</button>
+                </div>
             </form>
             {% if atividades %}
             <table>
@@ -318,41 +220,15 @@
         <section>
             <h2>5. Objetivos</h2>
             <form action="/objetivos" method="post">
-                <label for="ob_ativ">Atividade</label>
-                <select id="ob_ativ" name="atividade_id" required>
-                    <option value="">Selecione uma atividade</option>
-                    {% for a in atividades %}<option value="{{ a.id }}">{{ a.descricao_atividade }}</option>{% endfor %}
-                </select>
-                <label for="ob_texto">Relato do objetivo</label>
-                <input type="text" id="ob_texto" name="objetivo" required>
-                <button type="submit">Salvar</button>
-            </form>
-            {% if objetivos %}
-            <table>
-                <tr><th>ID</th><th>Atividade</th><th>Objetivo</th></tr>
-                {% for ob in objetivos %}
-                <tr><td>{{ ob.id }}</td><td>{{ ob.atividade.descricao_atividade }}</td><td>{{ ob.objetivo }}</td></tr>
-                {% endfor %}
-            </table>
-            {% else %}<p class="vazio">Nenhum objetivo cadastrado.</p>{% endif %}
-        </section>
-
-        <!-- 6) INDICADORES (nova classe) -->
-        <section>
-            <h2>6. Indicadores de desempenho dos objetivos</h2>
-            <form action="/indicadores" method="post">
-                <label for="i_obj">Objetivo</label>
-                <select id="i_obj" name="objetivo_id" required>
-                    <option value="">Selecione um objetivo</option>
-                    {% for ob in objetivos %}<option value="{{ ob.id }}">{{ ob.objetivo }}</option>{% endfor %}
-                </select>
-                <label for="i_nome">Nome do indicador</label>
-                <input type="text" id="i_nome" name="nome" required>
-                <label for="i_meta">Meta</label>
-                <input type="text" id="i_meta" name="meta" required>
-                <label for="i_un">Unidade de medida</label>
-                <input type="text" id="i_un" name="unidade" required>
-                <button type="submit">Salvar</button>
+                    <select id="atividade" name="atividade_id" required>
+                        <option value="">Selecione uma atividade</option>
+                        {% for atividade in atividades %}
+                        <option value="{{ atividade.id }}">{{ atividade.descricao_atividade }} </option>
+                        {% endfor %}
+                    </select><br>
+                    <label for="objetivo-1">Relato do objetivo:</label>
+                    <input type="text" id="objetivo-1" name="objetivo" required><br>
+                    <button type="submit">Salvar</button>
             </form>
             {% if indicadores %}
             <table>
