@@ -1,0 +1,49 @@
+    body{
+        background-color:#deeaf5;
+        color: #1e293b;
+        line-height: 1.6;
+        padding-bottom: 50px;
+    }
+    header{
+        background-color: #0f294a;
+        color: #ffffff;
+        text-align: center;
+        padding: 25px 20px;
+        font-size: 1.6rem;
+        margin-bottom: 30px;
+    }
+    main{
+        max-width: 650px;
+        margin: 0 auto;
+        padding: 0 15px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+    section{
+        background: white;
+        padding: 25px;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+    h2{
+        font-size: 1.1rem;
+        color: #1e3a8a;
+        margin-bottom: 15px;
+        border-bottom: 2px solid #f1f5f9;
+        padding-bottom: 8px;
+    }
+    h1{}
+
+    button[type="submit"]{
+        background-color: #052b7e;
+        color: white;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 6px;
+        font-size: 0.95rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.2s ease;
+    }
+    
